@@ -1,35 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Main from "./components/Main";
+import CategoryList from "./pages/CategoryList";
+import ItemListContainer from "./containers/ItemListContainer";
+import ElectronicaPage from "./pages/ElectronicaPage";
+import RopaPage from "./pages/RopaPage";
+import HogarPage from "./pages/HogarPage";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <Header />
+
+      <main className="flex-grow">
+        <Routes>
+          <Route path="/" element={<Main />} />
+
+          <Route
+            path="/productos"
+            element={<ItemListContainer vista="todos" />}
+          />
+
+          <Route path="/categorias" element={<CategoryList />} />
+
+          <Route path="/electronica" element={<ElectronicaPage />} />
+
+          <Route path="/ropa" element={<RopaPage />} />
+
+          <Route path="/hogar" element={<HogarPage />} />
+        </Routes>
+      </main>
+
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;
